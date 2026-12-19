@@ -1,3 +1,10 @@
+/-
+Copyright 2026 Rafif Abiyu Nofliza. All Rights Reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Rafif Abiyu Nofliza
+-/
+
+
 import Mathlib
 
 open Filter Topology SimpleGraph Classical
