@@ -1,0 +1,36 @@
+project_name: "Disproof of Erdős Problem #574 in Lean 4"
+authors:
+  - name: "Rafif Abiyu Nofliza"
+  - affiliation: "MTsN 1 Model Banda Aceh, Indonesia"
+  - github: "rexhaxyz"
+license: "Apache-2.0"
+maintainers:
+  - name: "Rafif Abiyu Nofliza"
+  - github: "rexhaxyz"
+result_type: "source-based"
+repository_role: "substantive_development"
+arxiv_categories:
+  - "math.CO"
+msc2020:
+  - "05C35"
+  - "05C38"
+automation_methods:
+  - "LLM-assisted formalization (Gemini, ChatGPT, Claude)"
+  - "Computer algebra verification (Wolfram Language)"
+  - "Interactive theorem proving (Lean 4 / Mathlib)"
+review_status: "human-and-machine-verified"
+narrative: >
+  This formalization disproves Erdős Problem #574, which asked whether forbidding two consecutive
+  cycle lengths C_{2k-1} and C_{2k} yields the same leading asymptotic extremal edge count
+  (n/2)^{1 + 1/k} as forbidding only C_{2k}. We formalize the explicit unbalanced algebraic
+  bipartite graph construction over Z/pZ due to Füredi, Naor, and Verstraëte (2006) for k = 3.
+  The constructed graph has N = 3p^3 vertices, at least 2p^4 edges, and is formally verified to
+  contain neither C_5 nor C_6. Passing to infinitely many primes p establishes that the ratio
+  ex(N; {C_5, C_6}) / (N/2)^{4/3} is bounded below by 23/20 > 1, refuting convergence to 1.
+  The theorem statement and algebraic proofs were structured using a multi-agent AI workflow
+  directed by the author and verified end-to-end in Lean 4 without sorry or non-standard axioms.
+sources:
+  - citation: "Füredi, Z., Naor, A., and Verstraëte, J. (2006). On the Turán number for the hexagon. Advances in Mathematics, 203(2), 476–496."
+  - relation: "formalizes"
+  - citation: "Erdős, P. (1975). Some recent progress on extremal problems in graph theory. Congressus Numerantium, 3–14."
+  - relation: "background"
