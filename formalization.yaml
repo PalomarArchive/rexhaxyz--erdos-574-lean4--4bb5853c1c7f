@@ -12,7 +12,7 @@ maintainers:
   - name: "Rafif Abiyu Nofliza"
     github: "rexhaxyz"
 result_type: "source-based"
-repository_role: "substantive_development"
+repository_role: "substantive-development"
 arxiv_categories:
   - "math.CO"
 msc2020:
