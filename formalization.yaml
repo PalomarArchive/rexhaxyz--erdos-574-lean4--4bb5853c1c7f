@@ -2,13 +2,14 @@ version: "v0.4"
 project:
   name: "Disproof of Erdős Problem #574 in Lean 4"
   description: >-
-    This formalization disproves Erdős Problem #574, which asked whether forbidding two consecutive
-    cycle lengths C_{2k-1} and C_{2k} yields the same leading asymptotic extremal edge count
-    (n/2)^{1 + 1/k} as forbidding only C_{2k}. We formalize the explicit unbalanced algebraic
-    bipartite graph construction over Z/pZ due to Füredi, Naor, and Verstraëte (2006) for k = 3.
-    The constructed graph has N = 3p^3 vertices, at least 2p^4 edges, and is formally verified to
-    contain neither C_5 nor C_6. Passing to infinitely many primes p establishes that the ratio
-    ex(N; {C_5, C_6}) / (N/2)^{4/3} is bounded below by 23/20 > 1, refuting convergence to 1.
+    This formalization disproves Erdős Problem #574, which asked whether the extremal edge count
+    ex(n; {C_{2k-1}, C_{2k}}) for forbidding two consecutive cycle lengths is asymptotic to the
+    explicit benchmark (n/2)^{1 + 1/k} as n tends to infinity for all k >= 2. We formalize the
+    explicit unbalanced algebraic bipartite graph construction over Z/pZ due to Füredi, Naor,
+    and Verstraëte (2006) for k = 3. The constructed graph has N = 3p^3 vertices, at least 2p^4
+    edges, and is formally verified to contain neither C_5 nor C_6. Passing to infinitely many
+    primes p establishes that the ratio ex(N; {C_5, C_6}) / (N/2)^{4/3} is bounded below by
+    23/20 > 1, refuting convergence to 1.
   authors:
     - name: "Rafif Abiyu Nofliza"
       affiliation: "MTsN 1 Model Banda Aceh, Indonesia"
@@ -42,10 +43,15 @@ sources:
 automation:
   methods:
     - method: "agent"
-      framework: "Lean 4 / Mathlib, Wolfram Language"
+      framework: "Lean 4 / Mathlib"
       models:
         - "Gemini"
         - "ChatGPT"
         - "Claude"
+      notes: "Used for structuring proof lemmas, writing Lean 4 tactics, and resolving Mathlib typeclass and algebraic goals."
+    - method: "CAS"
+      framework: "Wolfram Language"
+      notes: "Used for symbolic verification of polynomial equations and cycle-freeness conditions over finite fields prior to Lean formalization."
 review:
-  status: "human-and-machine-verified"
+  status: "machine-verified"
+  notes: "Mechanically verified with Lean 4 (v4.35.0-rc2) and Palomar Comparator with zero sorrys and standard axioms only."
