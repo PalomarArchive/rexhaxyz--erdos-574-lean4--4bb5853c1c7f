@@ -6,13 +6,13 @@ Authors: Rafif Abiyu Nofliza
 
 module
 
-import Mathlib
+public import Mathlib
 
-open Filter Topology SimpleGraph
+open Filter Topology SimpleGraph Classical
 
 namespace Erdos574
 
-section Definitions
+public section Definitions
 
 variable {V : Type*}
 
@@ -30,7 +30,7 @@ def Fk (k : ℕ) : Set ℕ := {2 * k - 1, 2 * k}
 
 end Definitions
 
-theorem erdos574_false :
+public theorem erdos574_false :
     ¬ ∀ k ≥ 2, Tendsto (fun n => (ex n (Fk k) : ℝ) / ((n : ℝ) / 2) ^ (1 + 1 / (k : ℝ)))
       atTop (𝓝 1) := by
   sorry

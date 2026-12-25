@@ -6,13 +6,13 @@ Authors: Rafif Abiyu Nofliza
 
 module
 
-import Mathlib
+public import Mathlib
 
 open Filter Topology SimpleGraph Classical
 
 namespace Erdos574
 
-section Definitions
+public section Definitions
 
 variable {V : Type*}
 
@@ -413,7 +413,7 @@ lemma not_tendsto_one {u : ℕ → ℝ} {ε : ℝ} (hε : 0 < ε)
   obtain ⟨N, hN_ge, hN_big⟩ := hfreq n₀
   exact not_lt_of_ge hN_big (hn₀ N hN_ge)
 
-theorem erdos574_false :
+public theorem erdos574_false :
     ¬ ∀ k ≥ 2, Tendsto (fun n => (ex n (Fk k) : ℝ) / ((n : ℝ) / 2) ^ (1 + 1 / (k : ℝ)))
       atTop (𝓝 1) := by
   intro h_conj
